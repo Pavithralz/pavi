@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pavithra | Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #0d1117;
+        color: #e5e7eb;
+        line-height: 1.7;
+        scroll-behavior: smooth;
+      }
+
+      /* BACKGROUND DECORATION */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("https://www.transparenttextures.com/patterns/diamond-upholstery.png")
+          repeat;
+        opacity: 0.05;
+        z-index: -1;
+      }
+
+      section {
+        padding: 100px 20px;
+        max-width: 1200px;
+        margin: auto;
+        position: relative;
+      }
+      h2 {
+        text-align: center;
+        font-size: 2.6rem;
+        margin-bottom: 60px;
+        color: #22c55e;
+        text-shadow: 0 0 8px #16a34a;
+      }
+      p {
+        color: #cbd5f5;
+      }
+
+      /* HERO */
+      header {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        position: relative;
+        overflow: hidden;
+        border-bottom: 5px solid #22c55e;
+      }
+      header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, #22c55e11, #0f172a99);
+        pointer-events: none;
+      }
+      .hero {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        padding: 20px;
+        animation: fadeIn 2s ease-in-out;
+      }
+      .hero h1 {
+        font-size: 3.8rem;
+        font-weight: 700;
+        color: #22c55e;
+        text-shadow: 0 0 12px #38bdf8;
+      }
+      .hero span {
+        color: #38bdf8;
+      }
+      .hero p {
+        margin: 25px 0;
+        font-size: 1.2rem;
+        color: #cbd5f5;
+        line-height: 1.8;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 15px 36px;
+        border-radius: 999px;
+        font-weight: 600;
+        margin: 10px;
+        transition: 0.35s;
+        text-decoration: none;
+        box-shadow: 0 5px 25px rgba(34, 197, 94, 0.2);
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        color: #020617;
+      }
+      .btn.secondary {
+        border: 2px solid #22c55e;
+        color: #22c55e;
+        background: rgba(0, 0, 0, 0.2);
+      }
+      .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 50px rgba(34, 197, 94, 0.5);
+      }
+
+      /* CARDS */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 32px;
+      }
+      .card {
+        background: linear-gradient(145deg, #111827, #1e293b);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 36px;
+        border-radius: 22px;
+        transition: 0.5s;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      }
+      .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 35px 80px rgba(0, 0, 0, 0.6);
+      }
+
+      /* TAGS */
+      .tags span {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+        margin: 6px;
+        font-size: 0.85rem;
+        text-shadow: 0 0 3px #16a34a;
+      }
+
+      /* TIMELINE */
+      .timeline {
+        max-width: 700px;
+        margin: auto;
+        border-left: 3px solid #22c55e;
+        padding-left: 30px;
+        position: relative;
+      }
+      .timeline div {
+        margin-bottom: 40px;
+      }
+
+      /* PROGRESS */
+      .progress {
+        margin: 15px 0;
+        border-radius: 999px;
+        background: #0f172a;
+        overflow: hidden;
+      }
+      .progress-bar {
+        height: 12px;
+        border-radius: 999px;
+        background: #111827;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(135deg, #22c55e, #38bdf8);
+        transition: width 0.5s ease-in-out;
+      }
+
+      footer {
+        background: #111827;
+        padding: 50px 20px;
+        text-align: center;
+        color: #94a3b8;
+        border-top: 5px solid #22c55e;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* SECTION DECORATIVE ELEMENTS */
+      section::before {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        background: radial-gradient(circle, #22c55e22, #0b102033);
+        border-radius: 50%;
+        top: -20px;
+        right: -20px;
+        animation: float 6s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(20px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="hero">
+        <h1>Hello, I'm <span>Pavithra</span></h1>
+        <p>
+          Fresher Software Developer with strong fundamentals in Python, Java,
+          SQL, MySQL, HTML, and CSS. Practical experience through my final-year
+          project, <b>Dynamic Interior Decoration System</b>, and ongoing skill
+          development in editing and professional tools.
+        </p>
+        <a href="#contact" class="btn primary">Hire Me</a>
+        <a href="Resume.pdf" class="btn secondary">Download Resume</a>
+      </div>
+    </header>
+    <section>
+      <h2>Professional Summary</h2>
+      <div class="card">
+        <p>
+          I am a dedicated and enthusiastic fresher software developer with a
+          strong interest in building reliable, structured, and user-friendly
+          applications. My technical foundation includes Python, Java, SQL,
+          MySQL, and basic web technologies such as HTML and CSS. I enjoy
+          understanding how systems work end-to-end, from user interaction to
+          backend logic and database management.
+        </p>
+        <p>
+          During my academic journey, I actively focused on practical learning
+          through projects, self-practice, and online platforms. My final-year
+          project, <b>Dynamic Interior Decoration System</b>, allowed me to
+          apply programming concepts, logical thinking, and data handling in a
+          real application-like environment. I am currently seeking an
+          entry-level role where I can apply my skills, learn from experienced
+          professionals, and grow into a responsible software developer.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience & Practical Exposure</h2>
+      <div class="timeline">
+        <div>
+          <h3>Academic Project Experience</h3>
+          <p>
+            Gained hands-on experience by designing and implementing a complete
+            academic project. Worked on understanding requirements, planning
+            modules, writing code, and testing basic functionality. This
+            experience helped me understand how software projects are structured
+            and executed.
+          </p>
+          <div class="tags">
+            <span>Planning</span><span>Logic Building</span><span>Testing</span>
+          </div>
+        </div>
+        <div>
+          <h3>Workshops & Online Learning</h3>
+          <p>
+            Participated in workshops and online learning programs to strengthen
+            my technical foundation. These experiences improved my understanding
+            of industry-relevant tools, problem-solving approaches, and
+            professional expectations.
+          </p>
+          <div class="tags">
+            <span>Infosys Springboard</span><span>AI Tools</span
+            ><span>Self Learning</span>
+          </div>
+        </div>
+        <div>
+          <h3>Professional Readiness</h3>
+          <p>
+            Developed discipline, communication skills, and the ability to learn
+            quickly. Comfortable working with guidance and taking responsibility
+            for assigned tasks.
+          </p>
+          <div class="tags">
+            <span>Communication</span><span>Team Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Programming & Technical Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Python</h3>
+          <p>
+            Strong understanding of core concepts such as variables, loops,
+            functions, and basic problem-solving.
+          </p>
+          <div class="progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 70%"></div>
+            </div>
+          </div>
+          <p><small>Level: Beginner–Intermediate</small></p>
+        </div>
+
+        <div class="card">
+          <h3>Java</h3>
+          <p>
+            Knowledge of Core Java including OOP concepts, control structures,
+            and exception handling.
+          </p>
+          <div class="progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 65%"></div>
+            </div>
+          </div>
+          <p><small>Level: Beginner–Intermediate</small></p>
+        </div>
+
+        <div class="card">
+          <h3>SQL & MySQL (RDBMS)</h3>
+          <p>
+            Experience in writing SQL queries, table creation, joins,
+            constraints, and basic database design.
+          </p>
+          <div class="progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%"></div>
+            </div>
+          </div>
+          <p><small>Tools: MySQL</small></p>
+        </div>
+
+        <div class="card">
+          <h3>HTML & CSS</h3>
+          <p>
+            Ability to build structured, responsive, and visually clean web
+            pages.
+          </p>
+          <div class="progress">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 70%"></div>
+            </div>
+          </div>
+          <p><small>Level: Practical Beginner</small></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tools & Technologies</h2>
+      <div class="grid">
+        <div class="card">
+          <b>VS Code</b>
+          <p>Used for writing, testing, and organizing code efficiently.</p>
+        </div>
+        <div class="card">
+          <b>GitHub</b>
+          <p>
+            Basic knowledge of version control and code repository management.
+          </p>
+        </div>
+        <div class="card">
+          <b>MySQL</b>
+          <p>
+            Used for database creation, query execution, and data management.
+          </p>
+        </div>
+        <div class="card">
+          <b>MS Office</b>
+          <p>Documentation, presentations, and report preparation.</p>
+        </div>
+        <div class="card">
+          <b>Editing Tools</b>
+          <p>
+            Experience with CapCut and Adobe Express for basic to advanced
+            editing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Academic Project</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Dynamic Interior Decoration System</h3>
+          <p>
+            The Dynamic Interior Decoration System is a final-year academic
+            project aimed at managing and organizing interior decoration
+            elements in a structured and efficient manner. The system focuses on
+            maintaining records, handling user inputs, and displaying interior
+            design components dynamically based on requirements.
+          </p>
+          <p>
+            Through this project, I gained practical exposure to application
+            logic, database integration, and systematic problem-solving. It also
+            improved my understanding of how software systems are planned,
+            developed, and presented in a professional environment.
+          </p>
+          <ul>
+            <li>Requirement analysis and basic system design</li>
+            <li>Implementation of application logic</li>
+            <li>Database handling using SQL/MySQL</li>
+            <li>Testing and refinement</li>
+          </ul>
+          <div class="tags">
+            <span>Final Year Project</span><span>Application Logic</span
+            ><span>Database</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications & Continuous Learning</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>💻 Infosys Springboard Certification</h3>
+          <p>
+            Completed certification focused on software fundamentals, problem
+            solving, and project work.
+          </p>
+          <ul>
+            <li>Python & Java basics</li>
+            <li>SQL & MySQL practical queries</li>
+            <li>Version control with GitHub</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🛠️ Advanced AI Tools Workshop (Beginner Level)</h3>
+          <p>
+            Hands-on workshop to strengthen understanding of AI tools and
+            automation concepts.
+          </p>
+          <ul>
+            <li>Data analysis fundamentals</li>
+            <li>AI tool applications</li>
+            <li>Mini project implementation</li>
+          </ul>
+        </div>
+
+        <div
+          class="card"
+          style="background: linear-gradient(135deg, #16a34a, #22c55e)"
+        >
+          <h3>📜 Currently Learning: Advanced Developer Tools</h3>
+          <p>
+            Focused on improving development workflow and coding efficiency with
+            professional tools.
+          </p>
+          <ul>
+            <li>VS Code extensions and shortcuts</li>
+            <li>GitHub collaboration practices</li>
+            <li>Database optimization with MySQL</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="timeline">
+        <div>
+          <h3></h3>
+          <p>Bsc Computer Science</p>
+          <p>Nallamuthu Gounder mahalingam College, Pollachi</p>
+          <p>2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>Email: pavithra31122005@gmail.com</p>
+        <p>Phone: +91 84381 24627</p>
+        <p>
+          <a href="https://www.linkedin.com/in/pavithra05/" target="_blank"
+            >LinkedIn</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <footer>© 2026 Pavithra • Portfolio</footer>
+  </body>
+</html>
